@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YADU STRATEGY ADVISORY SERVICES (YSAS) — Peer-to-Peer Principal Counsel</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-royal-navy: #0A1628;
+      --text-elite-white: #F8F9FA;
+      --gold-leaf-light: #E8C65B;
+      --gold-leaf-deep: #C9A227;
+      --maroon-elite-light: #6E2639;
+      --maroon-elite-border: #8B344B;
+      --navy-card-surface: #0F2038;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-royal-navy);
+      color: var(--text-elite-white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .hero-header {
+      text-align: center;
+      padding: 20px 16px 40px;
+      border-bottom: 1px solid rgba(232, 198, 91, 0.35);
+      margin-bottom: 36px;
+    }
+
+    .crest-logo {
+      width: 155px;
+      height: 155px;
+      margin: 0 auto 18px;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(232, 198, 91, 0.25));
+    }
+
+    .brand-primary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-leaf-light);
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .brand-secondary {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--text-elite-white);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--text-elite-white);
+      margin-bottom: 8px;
+    }
+
+    .hero-tagline {
+      font-size: 0.98rem;
+      color: var(--text-elite-white);
+      opacity: 0.92;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.92rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-strip a {
+      color: var(--text-elite-white);
+      text-decoration: underline;
+    }
+
+    .maroon-box {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 24px 26px;
+      margin-bottom: 32px;
+      color: var(--text-elite-white);
+    }
+
+    .maroon-box-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-elite-white);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-block {
+      margin-bottom: 42px;
+    }
+
+    .section-heading {
+      background-color: var(--maroon-elite-light);
+      border-left: 4px solid var(--gold-leaf-light);
+      color: var(--text-elite-white);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 10px 18px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 20px;
+    }
+
+    .sub-heading {
+      background-color: var(--maroon-elite-light);
+      color: var(--text-elite-white);
+      display: inline-block;
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin: 14px 0 12px;
+    }
+
+    .principal-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-elite-white);
+      margin-bottom: 6px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text-elite-white);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    ul.clean-list li {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 14px 18px;
+      color: var(--text-elite-white);
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .domain-card {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 18px 20px;
+      color: var(--text-elite-white);
+    }
+
+    .domain-card h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-elite-white);
+      border-bottom: 1px solid rgba(248, 249, 250, 0.22);
+      padding-bottom: 6px;
+    }
+
+    .inquiry-form {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 24px;
+      margin: 16px 0 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-elite-white);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background-color: var(--bg-royal-navy);
+      color: var(--text-elite-white);
+      border: 1px solid rgba(248, 249, 250, 0.35);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .declaration-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.92rem;
+      background-color: rgba(10, 22, 40, 0.45);
+      padding: 12px;
+      border-radius: 4px;
+    }
+
+    .declaration-check input {
+      margin-top: 4px;
+      accent-color: var(--gold-leaf-light);
+    }
+
+    .draft-preview {
+      background-color: var(--maroon-elite-light);
+      border: 1px solid var(--maroon-elite-border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+
+    .draft-line {
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      background-color: var(--bg-royal-navy);
+      color: var(--text-elite-white);
+      border: 1px solid var(--text-elite-white);
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: #142847;
+    }
+
+    .footer {
+      border-top: 1px solid rgba(232, 198, 91, 0.35);
+      padding-top: 24px;
+      margin-top: 32px;
+      font-size: 0.92rem;
+      color: var(--text-elite-white);
+    }
+
+    .footer a {
+      color: var(--text-elite-white);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero-header">
+      <svg class="crest-logo" viewBox="0 0 240 240" fill="none" xmlns="http://w3.org" role="img" aria-label="Yadu Strategy Ready-to-Launch Bow and Arrow Crest">
+        <defs>
+          <linearGradient id="eliteGoldLeaf" x1="20" y1="10" x2="220" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F7E08B" />
+            <stop offset="45%" stop-color="#E8C65B" />
+            <stop offset="80%" stop-color="#C9A227" />
+            <stop offset="100%" stop-color="#F3D674" />
+          </linearGradient>
+          <linearGradient id="goldLeafShade" x1="120" y1="10" x2="120" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#DFB846" />
+            <stop offset="100%" stop-color="#B0891B" />
+          </linearGradient>
+        </defs>
+
+        <line x1="26" y1="124" x2="120" y2="216" stroke="url(#goldLeafShade)" stroke-width="2.4" stroke-linecap="round" />
+        <line x1="214" y1="124" x2="120" y2="216" stroke="url(#goldLeafShade)" stroke-width="2.4" stroke-linecap="round" />
+
+        <path d="M 120 118 C 104 118, 92 98, 70 98 C 48 98, 36 122, 23 122 C 13 122, 10 112, 15 106 C 19 101, 26 105, 24 111 C 22 114, 18 113, 19 109" stroke="url(#eliteGoldLeaf)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M 120 118 C 104 115, 92 94, 70 94 C 48 94, 36 118, 24 118" stroke="#FBE9A6" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85" />
+
+        <path d="M 120 118 C 136 118, 148 98, 170 98 C 192 98, 204 122, 217 122 C 227 122, 230 112, 225 106 C 221 101, 214 105, 216 111 C 218 114, 222 113, 221 109" stroke="url(#eliteGoldLeaf)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M 120 118 C 136 115, 148 94, 170 94 C 192 94, 204 118, 216 118" stroke="#FBE9A6" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85" />
+
+        <rect x="115" y="113" width="10" height="9" rx="2" fill="url(#goldLeafShade)" />
+
+        <rect x="117.5" y="34" width="5" height="174" fill="url(#eliteGoldLeaf)" />
+        <line x1="119" y1="36" x2="119" y2="206" stroke="#FFF2BE" stroke-width="1.2" opacity="0.8" />
+
+        <polygon points="120,8 103,44 120,36 137,44" fill="url(#eliteGoldLeaf)" />
+        <polygon points="120,8 120,36 137,44" fill="url(#goldLeafShade)" />
+
+        <polygon points="117.5,196 108,205 108,228 117.5,219" fill="url(#eliteGoldLeaf)" />
+        <polygon points="122.5,196 132,205 132,228 122.5,219" fill="url(#goldLeafShade)" />
+      </svg>
+
+      <h1 class="brand-primary">YADU STRATEGY</h1>
+      <div class="brand-secondary">ADVISORY SERVICES (YSAS)</div>
+      <div class="hero-subtitle">Peer-to-Peer Principal Counsel &amp; Strategic Management Consulting</div>
+      <p class="hero-tagline">Discreet, Rule-Bound Counsel for Enterprise Owners &amp; Decision-Makers.</p>
+
+      <div class="meta-strip">
+        <div><strong>Official Channel:</strong> <a href="mailto:yogeshyadu@yadustrategy.com">yogeshyadu@yadustrategy.com</a></div>
+        <div><strong>Service Classification:</strong> Business Management &amp; Consulting Advisory Services (SAC 998311 | NIC 70200 / UN CPC 8311 | RBI Purpose Code P1006)</div>
+        <div><strong>Portal:</strong> <a href="https://yadustrategy.com">https://yadustrategy.com</a></div>
+      </div>
+    </header>
+
+    <section class="maroon-box">
+      <div class="maroon-box-title">Governance &amp; Confidentiality Gate</div>
+      <p style="margin-bottom:0;">Every engagement is conducted directly at the principal level under Business Management &amp; Consulting Advisory Services (SAC 998311 | NIC 70200 / UN CPC 8311 | RBI Purpose Code P1006). In strict observance of confidentiality and Mutual Non-Disclosure Agreement (MNDA) discipline, past client case studies and proprietary mandates are never published. Initial outreach should share only non-confidential context; the MNDA draft and engagement process are shared via official email before any confidential exchange begins.</p>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">02 / Principal Profile</h2>
+      <div class="principal-name">Yogesh Yadu — Chief Strategic Advisor</div>
+      <div class="sub-heading">Principal Standing</div>
+      <p>Yogesh Yadu serves as Chief Strategic Advisor of M/S Yadu Strategy Advisory Services (YSAS), engaging directly at the principal level with enterprise owners, promoters, multi-generational family enterprises, board leaders, and decision-makers across India, Europe, and international forums on high-stakes inflection points.</p>
+      <p>His counsel centers on disciplined, peer-to-peer strategic framing, institutional governance clarity, and structured cross-border alignment—exercised with discretion, candid judgment, and strict adherence to applicable standards. Under confidentiality and MNDA commitments, prior engagements and case histories remain strictly confidential and are never displayed publicly.</p>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">03 / Mandate Scope &amp; Core Capabilities</h2>
+      <div class="sub-heading">Business Management &amp; Consulting Advisory Services (SAC 998311 | NIC 70200 / UN CPC 8311)</div>
+      <p>Disciplined, high-trust strategic and management consulting for consequential enterprise and cross-border decisions. We advise decision-makers on problem framing, structural options, governance design, counterparty alignment, and execution roadmaps—while formal legal representation, regulated financial intermediation, tax/FEMA structuring, and statutory or technical certifications remain strictly with licensed professionals retained by the client.</p>
+
+      <ul class="clean-list">
+        <li><strong>First-Principles Framing:</strong> Distilling complex enterprise, strategic, and structural questions into clear options and disciplined roadmaps.</li>
+        <li><strong>Cross-Border Perspective:</strong> Supporting principals across India, Europe, and global forums with sharp commercial and institutional context.</li>
+        <li><strong>Executive Discretion &amp; Non-Disclosure:</strong> Engaging directly with principals and decision-makers with candor and strict secrecy—never publishing prior client case studies or confidential mandate details.</li>
+      </ul>
+
+      <div class="sub-heading">6 Core Strategic Domains (SAC 998311 | NIC 70200 / UN CPC 8311)</div>
+      <p>Our work spans six core domains—each structured strictly as strategic management consulting rather than public marketing or regulated intermediation:</p>
+
+      <div class="domains-grid">
+        <div class="domain-card">
+          <h4>01 / Policy &amp; Institutional Architecture</h4>
+          <p style="margin-bottom:0;">Evaluating policy environments, designing institutional operating models, clarifying decision rights, and structuring long-term organizational alignment.</p>
+        </div>
+        <div class="domain-card">
+          <h4>02 / Cross-Border Entry &amp; Strategic Framing</h4>
+          <p style="margin-bottom:0;">Framing market-entry options, evaluating strategic counterparty structures across India, Europe, and global forums, and advising on high-level strategic alignment—strictly as a non-regulated management consultant, without acting as a broker, dealer, investment banker, or regulated advisor.</p>
+        </div>
+        <div class="domain-card">
+          <h4>03 / Heavy Industry, Energy &amp; Infrastructure</h4>
+          <p style="margin-bottom:0;">Structuring long-horizon industrial, energy, and infrastructure roadmaps, governance rhythms, alliance alignment, and execution oversight frameworks.</p>
+        </div>
+        <div class="domain-card">
+          <h4>04 / Pharmaceuticals &amp; Institutional Systems</h4>
+          <p style="margin-bottom:0;">Advising pharmaceutical and life-sciences enterprises on organizational readiness, operating systems, strategic partnerships, and governance alignment.</p>
+        </div>
+        <div class="domain-card">
+          <h4>05 / Board Governance &amp; Continuity</h4>
+          <p style="margin-bottom:0;">Strengthening board oversight structures, internal control governance, promoter/leadership succession continuity, and institutional risk discipline.</p>
+        </div>
+        <div class="domain-card">
+          <h4>06 / Education</h4>
+          <p style="margin-bottom:0;">Advising educational institutions, academic initiatives, and institutional promoters on strategy, governance architecture, operating models, and cross-border institutional alignment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">04 / Exclusions, Rule Base &amp; MNDA Protocol</h2>
+      <div class="sub-heading">Boundaries, Non-Performance Standards &amp; Client Counsel Rule</div>
+
+      <ul class="clean-list">
+        <li><strong>Strict Non-Regulated Consulting Boundary:</strong> We operate strictly as independent business management and strategic consultants under SAC 998311 | NIC 70200 / UN CPC 8311 | RBI Purpose Code P1006. We do not practice law or appear in courts/tribunals under the Advocates Act, 1961, and we do not act as SEBI-registered investment advisors, brokers, merchants, dealers, finders, lenders, or authorised dealers.</li>
+        <li><strong>Client's Own Licensed Advisors:</strong> Clients must rely solely on their own qualified, licensed legal, tax, FEMA, regulatory, and financial advisors for legal/financial opinions, filings, valuations, audits, or statutory approvals.</li>
+        <li><strong>No Brokerage or Mass Solicitation:</strong> We do not operate through commission brokerage, deal-brokering, or mass solicitation.</li>
+        <li><strong>Zero Tolerance for Integrity or Secrecy Breaches:</strong> We do not engage with opaque beneficial ownership, unexplained funds, sanctions exposure, corruption, or undisclosed conflicts, aligning integrity standards with India's PMLA, 2002, the Prevention of Corruption Act, 1988, and—where relevant—principles of the U.S. FCPA and UK Bribery Act 2010.</li>
+        <li><strong>No Past Case Studies &amp; Pre-MNDA Rule:</strong> Past case studies are never published, and confidential or proprietary records are never accepted prior to MNDA execution.</li>
+        <li><strong>Cross-Border Settlement &amp; Email Sequence:</strong> Eligible cross-border consulting settlements align with applicable FEMA and RBI frameworks (including Purpose Code P1006 where applicable). Initial outreach should include only non-confidential context; the MNDA draft and engagement process are shared via official email before confidential exchange begins.</li>
+        <li><strong>Official Channel Exclusivity &amp; Anti-Impersonation Policy:</strong> All formal inquiries, MNDA exchanges, and principal correspondence are accepted and recognized solely through our official domain email (yogeshyadu@yadustrategy.com) and portal (https://yadustrategy.com). YSAS does not conduct official business, solicit mandates, or accept confidential records via WhatsApp, Telegram, SMS, or any social media platforms; any communication originating from or directed through such channels is deemed unauthorized, invalid, and disregarded for security and confidentiality compliance.</li>
+      </ul>
+    </section>
+
+    <section class="section-block">
+      <h2 class="section-heading">05 / Initial Inquiry &amp; Email MNDA Request</h2>
+      <div class="sub-heading">Engagement Architecture</div>
+
+      <ul class="clean-list">
+        <li><strong>Step 01 / Non-Confidential Brief:</strong> Share high-level, non-confidential strategic context via official email.</li>
+        <li><strong>Step 02 / Mutual NDA Execution:</strong> Review and execute the Mutual Non-Disclosure Agreement (MNDA) shared by YSAS.</li>
+        <li><strong>Step 03 / Principal Framing Session:</strong> Proceed to direct principal-to-principal counsel and structured roadmap alignment.</li>
+      </ul>
+
+      <div class="sub-heading">Initiate Principal Correspondence via Official Email</div>
+      <div class="inquiry-form">
+        <div class="form-group">
+          <label for="principalName">Principal / Decision-Maker Name</label>
+          <input type="text" id="principalName" placeholder="Enter Principal / Decision-Maker Name" oninput="updateDraft()" />
+        </div>
+        <div class="form-group">
+          <label for="enterpriseName">Enterprise / Institution</label>
+          <input type="text" id="enterpriseName" placeholder="Enter Enterprise / Institution" oninput="updateDraft()" />
+        </div>
+        <div class="form-group">
+          <label for="jurisdiction">Jurisdiction / Country</label>
+          <input type="text" id="jurisdiction" placeholder="Enter Jurisdiction / Country" oninput="updateDraft()" />
+        </div>
+        <div class="form-group">
+          <label for="corporateEmail">Official Corporate Email</label>
+          <input type="email" id="corporateEmail" placeholder="Enter Official Corporate Email" oninput="updateDraft()" />
+        </div>
+        <div class="form-group">
+          <label for="advisoryDomain">Advisory Domain</label>
+          <select id="advisoryDomain" onchange="updateDraft()">
+            <option value="01 Policy & Institutional Architecture">01 Policy &amp; Institutional Architecture</option>
+            <option value="02 Cross-Border Entry & Strategic Framing">02 Cross-Border Entry &amp; Strategic Framing</option>
+            <option value="03 Heavy Industry, Energy & Infrastructure">03 Heavy Industry, Energy &amp; Infrastructure</option>
+            <option value="04 Pharmaceuticals & Institutional Systems">04 Pharmaceuticals &amp; Institutional Systems</option>
+            <option value="05 Board Governance & Continuity">05 Board Governance &amp; Continuity</option>
+            <option value="06 Education">06 Education</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="overview">Non-Confidential Overview (Recent friction or strategic context only)</label>
+          <textarea id="overview" placeholder="Share high-level non-confidential context only..." oninput="updateDraft()"></textarea>
+        </div>
+        <div class="declaration-check">
+          <input type="checkbox" id="declCheck" checked onchange="updateDraft()" />
+          <label for="declCheck"><strong>Declaration:</strong> I confirm principal or authorised capacity, reliance on our own licensed legal, tax, FEMA, regulatory, and financial advisors, adherence to lawful, AML, and FEMA/RBI standards, no expectation of past client case studies due to confidentiality/MNDA rules, and that no confidential information is included prior to MNDA execution.</label>
+        </div>
+      </div>
+
+      <div class="sub-heading">Official Email Draft Format</div>
+      <div class="draft-preview">
+        <div class="draft-line"><strong>To:</strong> yogeshyadu@yadustrategy.com</div>
+        <div class="draft-line"><strong>Subject:</strong> <span id="draftSubject">Initial Inquiry &amp; MNDA Request — [Enterprise / Institution] ([Jurisdiction / Country])</span></div>
+        <div class="draft-line"><strong>Body:</strong> <span id="draftBody">Principal / Decision-Maker Name: [Name] | Enterprise / Institution: [Entity] | Jurisdiction / Country: [Jurisdiction] | Official Corporate Email: [Email] | Advisory Domain: 01 Policy &amp; Institutional Architecture | Non-Confidential Overview: [Brief non-confidential context] | Declaration: Confirmed. Request: Please share the Mutual Non-Disclosure Agreement (MNDA) draft and engagement process.</span></div>
+
+        <div class="btn-row">
+          <a id="mailtoBtn" class="btn" href="mailto:yogeshyadu@yadustrategy.com">Proceed via Official Email</a>
+          <button type="button" class="btn" onclick="copyDraft(this)">One-Click Copy Draft</button>
+        </div>
+      </div>
+
+      <div class="maroon-box" style="margin-top:20px; margin-bottom:0;">
+        <p style="margin-bottom:0;"><strong>Correspondence Protocol:</strong> Principal correspondence is reviewed directly; initial responses are typically issued within 24–48 business hours across IST and CET/GMT windows. Only correspondence sent to our official domain email is recognized as valid.</p>
+      </div>
+    </section>
+
+    <section class="section-block" style="margin-bottom:0;">
+      <h2 class="section-heading">06 / Offices &amp; Governance Record</h2>
+      <ul class="clean-list">
+        <li><strong>Operational Base:</strong> New Delhi, India</li>
+        <li><strong>Registered Office:</strong> Industrial Growth Centre, Borai, Durg, Chhattisgarh – 491001, India</li>
+        <li><strong>Portal &amp; Classification:</strong> <a href="https://yadustrategy.com" style="color:#F8F9FA;">https://yadustrategy.com</a> | SAC 998311 | NIC 70200 / UN CPC 8311 | RBI Purpose Code P1006 | Governed by the laws of India; strictly outside Advocates Act, 1961 legal practice, SEBI-regulated advisory, FEMA/tax consultancy, and specialist certifications.</li>
+      </ul>
+
+      <footer class="footer">
+        &copy; 2026 Yadu Strategy Advisory Services. All rights reserved.
+      </footer>
+    </section>
+
+  </div>
+
+  <script>
+    function updateDraft() {
+      const name = document.getElementById('principalName').value.trim() || '[Name]';
+      const entity = document.getElementById('enterpriseName').value.trim() || '[Entity]';
+      const juris = document.getElementById('jurisdiction').value.trim() || '[Jurisdiction]';
+      const email = document.getElementById('corporateEmail').value.trim() || '[Email]';
+      const domain = document.getElementById('advisoryDomain').value;
+      const overview = document.getElementById('overview').value.trim() || '[Brief non-confidential context]';
+      const decl = document.getElementById('declCheck').checked ? 'Confirmed.' : 'Pending Confirmation.';
+
+      const subject = `Initial Inquiry & MNDA Request — ${entity} (${juris})`;
+      const body = `Principal / Decision-Maker Name: ${name} | Enterprise / Institution: ${entity} | Jurisdiction / Country: ${juris} | Official Corporate Email: ${email} | Advisory Domain: ${domain} | Non-Confidential Overview: ${overview} | Declaration: ${decl} Request: Please share the Mutual Non-Disclosure Agreement (MNDA) draft and engagement process.`;
+
+      document.getElementById('draftSubject').textContent = subject;
+      document.getElementById('draftBody').textContent = body;
+
+      const mailtoLink = `mailto:yogeshyadu@yadustrategy.com{encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('mailtoBtn').setAttribute('href', mailtoLink);
+    }
+
+    function copyDraft(btn) {
+      const subject = document.getElementById('draftSubject').textContent;
+      const body = document.getElementById('draftBody').textContent;
+      const fullText = `To: yogeshyadu@yadustrategy.com\nSubject: ${subject}\n\n${body}`;
+      navigator.clipboard.writeText(fullText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied to Clipboard';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    }
+
+    updateDraft();
+  </script>
+</body>
+</html>
